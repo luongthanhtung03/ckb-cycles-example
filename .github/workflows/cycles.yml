@@ -1,0 +1,46 @@
+# Tests and cycle report. On a pull request: the PR's build against its
+# base's, as a table in the job summary and one sticky comment. On a push to
+# main: the head alone (every script group "new"), in the job summary.
+#
+# This is the one-job setup, for pull requests from branches of this
+# repository. For pull requests from forks, see examples/fork-safe/.
+name: Cycles
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: cycles-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cycles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30               # a PR whose script loops still ends
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false  # no token in .git/config for the PR's build
+      # Builds the contract, runs the ckb-testtool tests (each leaves its
+      # transaction as a mock) and writes cycles.json with `ckb-cycles scan`.
+      # rust-toolchain.toml makes rustup install the pinned Rust, the RISC-V
+      # target and llvm-tools on the first cargo call.
+      - run: make cycles-config
+      # A tag, not a commit SHA: this repository shows how to use the Action's
+      # v1. In your own repository you can pin the SHA that v1 points to.
+      - uses: luongthanhtung03/ckb-cycles-action@v1
+        with:
+          build: make build           # runs in the PR checkout and in the base's
+          base-config: head           # cycles.json is generated: measure the base's binaries with it
+          toolchain: rustc -V
+          # Fail when a script group grows by more than 5%, or one that accepted
+          # now rejects. (Not fail-on-result-change: it also counts every new
+          # group that rejects, so each test of a rejection, and so the push to
+          # main, would fail it.)
+          fail-above: 5

@@ -1,0 +1,5 @@
+# As in ckb-script-templates: CKB-VM has no atomic instructions (ckb-std's
+# dummy-atomic provides the calls) and runs the B-extension bit operations
+# (VM version 2). Only for the contract target; the tests build for the host.
+[target.riscv64imac-unknown-none-elf]
+rustflags = ["-C", "target-feature=+zba,+zbb,+zbc,+zbs,-a"]

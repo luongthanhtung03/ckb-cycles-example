@@ -1,0 +1,11 @@
+# A ckb-script-templates style workspace: contracts/<name> builds for
+# riscv64imac-unknown-none-elf, tests/ runs them in ckb-testtool on the host.
+[workspace]
+resolver = "2"
+members = ["contracts/hash-lock", "tests"]
+
+[profile.release]
+overflow-checks = true
+strip = false
+codegen-units = 1
+debug = true

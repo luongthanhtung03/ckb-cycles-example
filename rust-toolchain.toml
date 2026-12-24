@@ -1,0 +1,6 @@
+[toolchain]
+channel = "1.99.0"
+targets = ["riscv64imac-unknown-none-elf"]
+# llvm-objcopy, for `make build` (strips the deployed copy of each contract)
+components = ["llvm-tools"]
+profile = "minimal"
