@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="186" viewBox="0 0 1200 186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<text x="4" y="20" fill="#c9d1d9" font-size="13">tests.test_three_inputs_one_witness · input.0.lock (hash-lock) · base 10,939 → head 13,292 cycles (Δ +2,353, +21.5%)</text>
+<rect x="4" y="31" width="10" height="10" rx="2" fill="#f85149"/><text x="18" y="40" fill="#c9d1d9">rose</text>
+<rect x="60" y="31" width="10" height="10" rx="2" fill="#388bfd"/><text x="74" y="40" fill="#c9d1d9">fell</text>
+<rect x="116" y="31" width="10" height="10" rx="2" fill="#6e7681"/><text x="130" y="40" fill="#c9d1d9">unchanged</text>
+<rect x="207" y="31" width="10" height="10" rx="2" fill="#ec8fd0"/><text x="221" y="40" fill="#c9d1d9">only in head</text>
+<rect x="319" y="31" width="10" height="10" rx="2" fill="#f2cc60"/><text x="333" y="40" fill="#c9d1d9">only in base</text>
+<text x="437" y="40" fill="#8b949e">width: head cycles; dashed: gone from the head, at base width</text>
+<g>
+<g data-level="0" data-x="0.00" data-kind="both"><title>input.0.lock — base 10,939, head 13,292, Δ +2,353 (+21.5%)</title><rect x="0.00" y="160" width="1199.50" height="17" rx="2" fill="#c06060"/><text x="4.00" y="172.5" fill="#0d1117">input.0.lock</text></g>
+<g data-level="1" data-x="0.00" data-kind="both"><title>_start — base 10,939, head 13,292, Δ +2,353 (+21.5%)</title><rect x="0.00" y="142" width="1199.50" height="17" rx="2" fill="#c06060"/><text x="4.00" y="154.5" fill="#0d1117">_start</text></g>
+<g data-level="2" data-x="0.00" data-kind="both"><title>__ckb_std_main — base 10,430, head 12,783, Δ +2,353 (+22.6%)</title><rect x="0.00" y="124" width="1153.55" height="17" rx="2" fill="#c1605f"/><text x="4.00" y="136.5" fill="#0d1117">__ckb_std_main</text></g>
+<g data-level="3" data-x="0.00" data-kind="both"><title>hash_lock::hash_witness — base 7,607, head 9,960, Δ +2,353 (+30.9%)</title><rect x="0.00" y="106" width="898.69" height="17" rx="2" fill="#c65e5d"/><text x="4.00" y="118.5" fill="#0d1117">hash_lock::hash_witness</text></g>
+<g data-level="4" data-x="0.00" data-kind="both"><title>&lt;blake2b_ref::wrapper::Blake2b&gt;::finalize — base 3,240, head 3,240, Δ 0 (+0.0%)</title><rect x="0.00" y="88" width="292.01" height="17" rx="2" fill="#6e7681"/><text x="4.00" y="100.5" fill="#f0f6fc">&lt;blake2b_ref::wrapper::Blake2b&gt;::finali…</text></g>
+<g data-level="5" data-x="0.00" data-kind="both"><title>blake2b_ref::blake2b_ref::blake2b_compress — base 2,603, head 2,603, Δ 0 (+0.0%)</title><rect x="0.00" y="70" width="234.50" height="17" rx="2" fill="#6e7681"/><text x="4.00" y="82.5" fill="#f0f6fc">blake2b_ref::blake2b_ref::blake…</text></g>
+<g data-level="6" data-x="0.00" data-kind="both"><title>memset — base 134, head 134, Δ 0 (+0.0%)</title><rect x="0.00" y="52" width="11.60" height="17" rx="2" fill="#6e7681"/></g>
+<g data-level="5" data-x="235.00" data-kind="both"><title>memset — base 210, head 210, Δ 0 (+0.0%)</title><rect x="235.00" y="70" width="18.46" height="17" rx="2" fill="#6e7681"/></g>
+<g data-level="5" data-x="253.96" data-kind="both"><title>memcpy — base 76, head 76, Δ 0 (+0.0%)</title><rect x="253.96" y="70" width="6.36" height="17" rx="2" fill="#6e7681"/></g>
+<g data-level="6" data-x="253.96" data-kind="both"><title>compiler_builtins::mem::memcpy — base 72, head 72, Δ 0 (+0.0%)</title><rect x="253.96" y="52" width="6.00" height="17" rx="2" fill="#6e7681"/></g>
+<g data-level="4" data-x="292.51" data-kind="both"><title>&lt;blake2b_ref::wrapper::Blake2b&gt;::update — base 147, head 2,236, Δ +2,089 (+1421.1%)</title><rect x="292.51" y="88" width="201.37" height="17" rx="2" fill="#f5524a"/><text x="296.51" y="100.5" fill="#0d1117">&lt;blake2b_ref::wrapper::Bla…</text></g>
+<g data-level="5" data-x="292.51" data-kind="both"><title>memcpy — base 91, head 780, Δ +689 (+757.1%)</title><rect x="292.51" y="70" width="69.92" height="17" rx="2" fill="#f2534b"/><text x="296.51" y="82.5" fill="#0d1117">memcpy</text></g>
+<g data-level="6" data-x="292.51" data-kind="both"><title>compiler_builtins::mem::memcpy — base 87, head 676, Δ +589 (+677.0%)</title><rect x="292.51" y="52" width="60.53" height="17" rx="2" fill="#f2534c"/><text x="296.51" y="64.5" fill="#0d1117">compil…</text></g>
+<g data-level="4" data-x="494.37" data-kind="both"><title>&lt;blake2b_ref::wrapper::Blake2bBuilder&gt;::build — base 1,316, head 1,316, Δ 0 (+0.0%)</title><rect x="494.37" y="88" width="118.31" height="17" rx="2" fill="#6e7681"/><text x="498.37" y="100.5" fill="#f0f6fc">&lt;blake2b_ref::…</text></g>
+<g data-level="5" data-x="494.37" data-kind="both"><title>memcpy — base 638, head 638, Δ 0 (+0.0%)</title><rect x="494.37" y="70" width="57.10" height="17" rx="2" fill="#6e7681"/><text x="498.37" y="82.5" fill="#f0f6fc">memcpy</text></g>
+<g data-level="6" data-x="494.37" data-kind="both"><title>compiler_builtins::mem::memcpy — base 630, head 630, Δ 0 (+0.0%)</title><rect x="494.37" y="52" width="56.38" height="17" rx="2" fill="#6e7681"/><text x="498.37" y="64.5" fill="#f0f6fc">compi…</text></g>
+<g data-level="5" data-x="551.97" data-kind="both"><title>blake2b_ref::blake2b_ref::blake2b_init_param — base 586, head 586, Δ 0 (+0.0%)</title><rect x="551.97" y="70" width="52.40" height="17" rx="2" fill="#6e7681"/><text x="555.97" y="82.5" fill="#f0f6fc">blake…</text></g>
+<g data-level="6" data-x="551.97" data-kind="both"><title>memset — base 176, head 176, Δ 0 (+0.0%)</title><rect x="551.97" y="52" width="15.39" height="17" rx="2" fill="#6e7681"/></g>
+<g data-level="4" data-x="613.18" data-kind="both"><title>memset — base 806, head 806, Δ 0 (+0.0%)</title><rect x="613.18" y="88" width="72.27" height="17" rx="2" fill="#6e7681"/><text x="617.18" y="100.5" fill="#f0f6fc">memset</text></g>
+<g data-level="4" data-x="685.95" data-kind="both"><title>memcpy — base 566, head 566, Δ 0 (+0.0%)</title><rect x="685.95" y="88" width="50.60" height="17" rx="2" fill="#6e7681"/><text x="689.95" y="100.5" fill="#f0f6fc">memcpy</text></g>
+<g data-level="5" data-x="685.95" data-kind="both"><title>compiler_builtins::mem::memcpy — base 558, head 558, Δ 0 (+0.0%)</title><rect x="685.95" y="70" width="49.88" height="17" rx="2" fill="#6e7681"/><text x="689.95" y="82.5" fill="#f0f6fc">compi…</text></g>
+<g data-level="4" data-x="737.04" data-kind="both"><title>&lt;blake2b_ref::wrapper::Blake2bBuilder&gt;::personal — base 565, head 565, Δ 0 (+0.0%)</title><rect x="737.04" y="88" width="50.51" height="17" rx="2" fill="#6e7681"/><text x="741.04" y="100.5" fill="#f0f6fc">&lt;blak…</text></g>
+<g data-level="5" data-x="737.04" data-kind="both"><title>memcpy — base 530, head 530, Δ 0 (+0.0%)</title><rect x="737.04" y="70" width="47.35" height="17" rx="2" fill="#6e7681"/><text x="741.04" y="82.5" fill="#f0f6fc">memc…</text></g>
+<g data-level="6" data-x="737.04" data-kind="both"><title>compiler_builtins::mem::memcpy — base 522, head 522, Δ 0 (+0.0%)</title><rect x="737.04" y="52" width="46.63" height="17" rx="2" fill="#6e7681"/><text x="741.04" y="64.5" fill="#f0f6fc">comp…</text></g>
+<g data-level="4" data-x="788.05" data-kind="both"><title>&lt;blake2b_ref::wrapper::Blake2bBuilder&gt;::new — base 326, head 326, Δ 0 (+0.0%)</title><rect x="788.05" y="88" width="28.93" height="17" rx="2" fill="#6e7681"/></g>
+<g data-level="5" data-x="788.05" data-kind="both"><title>memset — base 224, head 224, Δ 0 (+0.0%)</title><rect x="788.05" y="70" width="19.72" height="17" rx="2" fill="#6e7681"/></g>
+<g data-level="3" data-x="899.19" data-kind="both"><title>memcmp — base 487, head 487, Δ 0 (+0.0%)</title><rect x="899.19" y="106" width="43.47" height="17" rx="2" fill="#6e7681"/><text x="903.19" y="118.5" fill="#f0f6fc">memc…</text></g>
+<g data-level="3" data-x="943.15" data-kind="both"><title>memcpy — base 469, head 469, Δ 0 (+0.0%)</title><rect x="943.15" y="106" width="41.84" height="17" rx="2" fill="#6e7681"/><text x="947.15" y="118.5" fill="#f0f6fc">mem…</text></g>
+<g data-level="4" data-x="943.15" data-kind="both"><title>compiler_builtins::mem::memcpy — base 461, head 461, Δ 0 (+0.0%)</title><rect x="943.15" y="88" width="41.12" height="17" rx="2" fill="#6e7681"/><text x="947.15" y="100.5" fill="#f0f6fc">com…</text></g>
+<g data-level="3" data-x="985.50" data-kind="both"><title>memset — base 134, head 134, Δ 0 (+0.0%)</title><rect x="985.50" y="106" width="11.60" height="17" rx="2" fill="#6e7681"/></g>
+</g>
+</svg>
