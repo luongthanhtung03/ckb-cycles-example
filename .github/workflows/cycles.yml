@@ -1,9 +1,13 @@
 # Tests and cycle report. On a pull request: the PR's build against its
-# base's, as a table in the job summary and one sticky comment. On a push to
-# main: the head alone (every script group "new"), in the job summary.
+# base's, as a table in the job summary and one sticky comment, with the
+# differential flamegraph of the script group whose cycles changed most shown
+# in the comment. On a push to main: the head alone (every script group
+# "new"), in the job summary.
 #
-# This is the one-job setup, for pull requests from branches of this
-# repository. For pull requests from forks, see examples/fork-safe/.
+# Two jobs, for pull requests from branches of this repository: `report` runs
+# the PR's code with a read-only token; `comment` runs nothing from the PR and
+# holds the tokens that write (the comment, and the flamegraph branch). For
+# pull requests from forks, see examples/fork-safe/.
 name: Cycles
 
 on:
@@ -11,18 +15,18 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: cycles-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  cycles:
+  report:
     runs-on: ubuntu-latest
     timeout-minutes: 30               # a PR whose script loops still ends
+    permissions:
+      contents: read                  # all the PR's build can get
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,8 +43,48 @@ jobs:
           build: make build           # runs in the PR checkout and in the base's
           base-config: head           # cycles.json is generated: measure the base's binaries with it
           toolchain: rustc -V
+          comment: false              # the comment job posts it
           # Fail when a script group grows by more than 5%, or one that accepted
           # now rejects. (Not fail-on-result-change: it also counts every new
           # group that rejects, so each test of a rejection, and so the push to
           # main, would fail it.)
           fail-above: 5
+      # The comment and the two reports the comment job draws the flamegraphs
+      # from: data for the next job, never run there.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}  # a crossed threshold still gets its comment
+        with:
+          name: cycle-report
+          path: |
+            ${{ runner.temp }}/ckb-cycles/comment.md
+            ${{ runner.temp }}/ckb-cycles/head.json
+            ${{ runner.temp }}/ckb-cycles/base.json
+          if-no-files-found: ignore
+          retention-days: 1
+
+  comment:
+    needs: report
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pull-requests: write            # the sticky comment
+      contents: write                 # the flamegraph branch: this job only
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        id: download
+        continue-on-error: true       # no artifact: the build failed before the report
+        with:
+          name: cycle-report
+          path: ${{ runner.temp }}/cycle-report
+      # Renders the differential flamegraphs from the two reports with the
+      # Action's own ckb-cycles, checks them, commits them to the
+      # cycle-flamegraphs branch (created on the first run, never the default
+      # branch) and shows the most changed one in the comment.
+      - if: steps.download.outcome == 'success'
+        uses: luongthanhtung03/ckb-cycles-action/comment@v1
+        with:
+          markdown: ${{ runner.temp }}/cycle-report/comment.md
+          flamegraph-branch: cycle-flamegraphs
+          base-report: ${{ runner.temp }}/cycle-report/base.json
+          head-report: ${{ runner.temp }}/cycle-report/head.json

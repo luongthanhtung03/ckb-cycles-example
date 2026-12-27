@@ -8,7 +8,7 @@ CARGO_TARGET_DIR ?= target
 CONTRACTS := hash-lock
 # rustup's llvm-tools (rust-toolchain.toml installs it), so no system LLVM is needed.
 OBJCOPY ?= $(shell rustc --print sysroot)/lib/rustlib/$(shell rustc -vV | sed -n 's/^host: //p')/bin/llvm-objcopy
-CKB_CYCLES ?= npx -y -p ckb-cycle-tools@1.8.0 ckb-cycles
+CKB_CYCLES ?= npx -y -p ckb-cycle-tools@1.9.0 ckb-cycles
 CYCLES_MOCKS := $(CARGO_TARGET_DIR)/ckb-cycles
 
 # build/release/<name> is the deployed (stripped) binary; <name>.debug keeps

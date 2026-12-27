@@ -10,8 +10,11 @@ workspace: one Rust contract, tests on
 On a pull request the Action builds the contract from the PR and from its
 base, replays every test transaction in ckb-debugger with each build, and
 posts the cycles per script group, base against head, as a table in the job
-summary and in one comment that each push updates. On a push to `main` the
-job summary lists the head's cycles alone. Both are under the Actions tab.
+summary and in one comment that each push updates. The comment also shows the
+differential flamegraph of the group whose cycles changed most: a flamegraph
+of the head with each function coloured by change (red where cycles rose,
+blue where they fell, grey where unchanged). On a push to `main` the job
+summary lists the head's cycles alone. All of it is under the Actions tab.
 
 ## The contract
 
@@ -57,6 +60,19 @@ check (`fail-above: 5`). `fail-on-result-change` is left off: it also fails on
 every new group that rejects, which here means every test of a rejection (and
 so every push to `main`, which has no base).
 
+The workflow has two jobs. `report` runs all of the above, the PR's code
+included, with a read-only token, and uploads the comment and the two report
+JSONs as an artifact (`comment: false`). `comment` checks out nothing and runs
+nothing from the PR: it downloads that artifact and posts it with
+`luongthanhtung03/ckb-cycles-action/comment@v1`. With `flamegraph-branch:
+cycle-flamegraphs` it first renders the differential flamegraphs from the two
+reports itself (with the Action's pinned ckb-cycles, never an SVG from the
+`report` job), checks them, commits them to the `cycle-flamegraphs` branch
+under `pr-<n>/<head sha>/` (created on the first run, with no history) and
+embeds the most changed one in the comment from raw.githubusercontent.com.
+That is why only this job has `contents: write`. All the flamegraphs are also
+in the run's `ckb-cycles-flamegraphs` artifact, which the comment links.
+
 `cycles.json` and the mocks are generated on each run and not committed.
 
 ## Use it in your project
@@ -80,24 +96,31 @@ so every push to `main`, which has no base).
    also writes `<name>.debug`).
 
 3. **Workflow.** Copy [`.github/workflows/cycles.yml`](.github/workflows/cycles.yml).
-   It needs `contents: read` and `pull-requests: write`.
+   The `report` job needs `contents: read`; the `comment` job
+   `pull-requests: write`, and `contents: write` for the flamegraph branch.
+   Without the flamegraph in the comment, drop `contents: write` and the
+   three `flamegraph-branch`, `base-report`, `head-report` lines (the comment
+   then links the run's flamegraph artifact). The image is fetched by GitHub's
+   image proxy without credentials, so it shows only in a public repository.
 
 The workflow refers to the Action as `@v1`, a tag that moves to each `v1.x.y`
 release, because showing that reference is what this repository is for. Every
 other action is pinned to a commit SHA. To pin the cycle report too, use the
 commit `v1` points to, with the version in a comment:
-`luongthanhtung03/ckb-cycles-action@<sha> # v1.0.0`.
+`luongthanhtung03/ckb-cycles-action@<sha> # v1.1.0` (and the same SHA for
+`luongthanhtung03/ckb-cycles-action/comment@<sha>`).
 
 ### Pull requests from forks
 
-In the one-job setup the PR's build runs in the job that holds the token that
-can comment. That is fine for pull requests from branches of your own
-repository. For pull requests from forks, use the two workflows in
+Under `pull_request`, a fork's PR gets a read-only token in every job, so the
+`comment` job above cannot post. For pull requests from forks, use the two
+workflows in
 [`examples/fork-safe/`](examples/fork-safe) instead: `cycles.yml` measures with
 a read-only token and uploads the report as an artifact, and
 `cycles-comment.yml` (on `workflow_run`, from the default branch) posts it
 without checking out or running anything from the PR. Copy both into
-`.github/workflows/`, replacing the one-job `cycles.yml`. Comments start once
+`.github/workflows/`, replacing `cycles.yml`. (They post the table without the
+flamegraph image; the Action's README shows the three inputs to add.) Comments start once
 `cycles-comment.yml` is on the default branch. The Action's
 [README](https://github.com/luongthanhtung03/ckb-cycles-action#pull-requests-from-forks)
 explains the split.
