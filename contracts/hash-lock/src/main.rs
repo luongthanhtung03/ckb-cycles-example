@@ -55,7 +55,10 @@ fn hash_witness(start: usize, len: usize) -> Result<[u8; 32], Error> {
         if n == 0 {
             return Err(Error::Encoding);
         }
-        blake2b.update(&buf[..n]);
+        // Demo of a cycle regression: the same hash, fed one byte per call.
+        for byte in &buf[..n] {
+            blake2b.update(core::slice::from_ref(byte));
+        }
         done += n;
     }
     let mut out = [0u8; 32];
